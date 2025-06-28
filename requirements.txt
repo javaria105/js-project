@@ -1,0 +1,5 @@
+typer[all]
+requests
+pydantic
+pyyaml
+rich
