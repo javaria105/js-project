@@ -5,11 +5,23 @@ from pydantic import BaseModel
 
 class ProjectSettings(BaseModel):
     default_branch: str
+    visibility: str
+    request_access_enabled: bool
     merge_method: str
     only_allow_merge_if_pipeline_succeeds: bool
     only_allow_merge_if_all_discussions_are_resolved: bool
-    request_access_enabled: bool
-
+    allow_merge_on_skipped_pipeline: bool
+    remove_source_branch_after_merge: bool
+    squash_option: str
+    autoclose_referenced_issues: bool
+    issues_enabled: bool
+    jobs_enabled: bool
+    reject_unsigned_commits: bool
+    commit_committer_check: bool
+    prevent_secrets: bool
+    protected_branches: list
+    error_tracking_active: bool
+    ci_config_path: str
 
 def fetch_project_settings(project_id: str, token: str) -> Dict[str, Any]:
     headers = {"PRIVATE-TOKEN": token}
@@ -20,14 +32,49 @@ def fetch_project_settings(project_id: str, token: str) -> Dict[str, Any]:
         raise RuntimeError(f"Failed to fetch project: {response.text}")
 
     data = response.json()
+
+    # Fetch protected branches
+    pb_url = f"{url}/protected_branches"
+    pb_response = requests.get(pb_url, headers=headers)
+    protected_branches_json = pb_response.json() if pb_response.status_code == 200 else []
+    protected_branches = [branch.get("name") for branch in protected_branches_json]
+
+    # Fetch error tracking settings
+    et_url = f"{url}/error_tracking/settings"
+    et_response = requests.get(et_url, headers=headers)
+    error_tracking_settings = et_response.json() if et_response.status_code == 200 else {}
+    error_tracking_active = error_tracking_settings.get("active")
+
+    # Fetch push rule settings
+    pr_url = f"{url}/push_rule"
+    pr_response = requests.get(pr_url, headers=headers)
+    push_rule = pr_response.json() if pr_response.status_code == 200 else {}
+    reject_unsigned_commits = push_rule.get("reject_unsigned_commits")
+    commit_committer_check = push_rule.get("commit_committer_check")
+    prevent_secrets = push_rule.get("prevent_secrets")
+
+    # Fetch CI/CD config path
+    ci_config_path = data.get("ci_config_path")
+
     return {
         "default_branch": data.get("default_branch"),
+        "visibility": data.get("visibility"),
+        "request_access_enabled": data.get("request_access_enabled"),
         "merge_method": data.get("merge_method"),
         "only_allow_merge_if_pipeline_succeeds": data.get("only_allow_merge_if_pipeline_succeeds"),
         "only_allow_merge_if_all_discussions_are_resolved": data.get("only_allow_merge_if_all_discussions_are_resolved"),
-        "request_access_enabled": data.get("request_access_enabled"),
-        "visibility": data.get("visibility"),
-        "only_allow_merge_if_commit_signatures_verified": data.get("only_allow_merge_if_commit_signatures_verified"),
+        "allow_merge_on_skipped_pipeline": data.get("allow_merge_on_skipped_pipeline"),
+        "remove_source_branch_after_merge": data.get("remove_source_branch_after_merge"),
+        "squash_option": data.get("squash_option"),
+        "autoclose_referenced_issues": data.get("autoclose_referenced_issues"),
+        "issues_enabled": data.get("issues_enabled"),
+        "jobs_enabled": data.get("jobs_enabled"),
+        "reject_unsigned_commits": reject_unsigned_commits,
+        "commit_committer_check": commit_committer_check,
+        "prevent_secrets": prevent_secrets,
+        "protected_branches": protected_branches,
+        "error_tracking_active": error_tracking_active,
+        "ci_config_path": ci_config_path,
     }
 
 

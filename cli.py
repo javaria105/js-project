@@ -3,6 +3,7 @@ import yaml
 from pathlib import Path
 from auditor import fetch_project_settings, compare_configs
 from rich.console import Console
+from rich.table import Table
 
 app = typer.Typer(invoke_without_command=True)
 console = Console()
@@ -22,25 +23,38 @@ def audit(
         template = yaml.safe_load(f)
 
     for pid in project_ids:
-        console.rule(f"[bold blue] Auditing Project {pid}")
+        console.rule(f"[bold blue] Auditing Project {pid}", style="blue")
         try:
             settings = fetch_project_settings(pid, token)
             results = compare_configs(settings, template)
 
             if all(info["match"] for info in results.values()):
-                console.print("[bold green]:white_check_mark: No differences found![/bold green]")
+                console.print()
+                console.print("[bold green]:tada: All Settings Compliant! :tada:[/bold green]")
+                console.print()
             else:
-                console.print("[bold red]:x: Differences found:[/bold red]")
+                console.print()
+                console.print("[bold red]:cry: Difference(s) Found! :cry:[/bold red]")
+                console.print()
+
+                table = Table(show_header=True, header_style="bold magenta")
+                table.add_column("Status", style="bold", justify="center")
+                table.add_column("Setting", style="bold cyan")
+                table.add_column("Expected", style="green")
+                table.add_column("Actual", style="yellow")
+                table.add_column("Result", style="bold")
 
                 for key, info in results.items():
-                    if info["match"]:
-                        console.print(
-                            f":white_check_mark: [bold]{key}[/bold]: Expected=[cyan]{info['expected']}[/cyan], Actual=[magenta]{info['actual']}[/magenta] [green]MATCH[/green]"
-                     )
-                    else:
-                        console.print(
-                            f":x: [bold]{key}[/bold]: Expected=[cyan]{info['expected']}[/cyan], Actual=[magenta]{info['actual']}[/magenta] [red]MISMATCH[/red]"
-                        )
+                    status = ":white_check_mark:" if info["match"] else ":x:"
+                    result = "[bright_green]MATCH[/bright_green]" if info["match"] else "[bright_red]MISMATCH[/bright_red]"
+                    table.add_row(
+                        status,
+                        key,
+                        str(info["expected"]),
+                        str(info["actual"]),
+                        result
+                    )
+                console.print(table)
 
         except Exception as e:
             console.print(f"[bold red]Error: {e}[/bold red]")

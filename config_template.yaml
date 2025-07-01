@@ -1,49 +1,47 @@
-# Basic project structure
+# =========================
+# Basic Project Structure
+# =========================
 default_branch: "main"
 visibility: "private"
 request_access_enabled: false
 
-# Merge request rules
+# =========================
+# Merge Request Rules
+# =========================
 merge_method: "merge"
 only_allow_merge_if_pipeline_succeeds: true
 only_allow_merge_if_all_discussions_are_resolved: true
+allow_merge_on_skipped_pipeline: false
 remove_source_branch_after_merge: true
-squash_merge: true
-only_allow_merge_if_commit_signatures_verified: true
+squash_option: "always"
+autoclose_referenced_issues: true
 
+# =========================
+# Repository Settings
+# =========================
+issues_enabled: true
+jobs_enabled: true
 
+# =========================
+# Push Rules
+# =========================
+reject_unsigned_commits: true
+commit_committer_check: true # This corresponds to the "Reject unverified users" under "Push Rules"
+prevent_secrets: true
 
-
-
-#merge_method: "merge"
-#only_allow_merge_if_pipeline_succeeds: true
-#only_allow_merge_if_all_discussions_are_resolved: true
-#remove_source_branch_after_merge: true
-#squash_merge: true
-
-# Branch protection settings
+# =========================
+# Branch Protection
+# =========================
 protected_branches:
-  - name: "main"
-#    allow_force_push: false
-#    developers_can_push: false
-#    developers_can_merge: false
+  - "main"
+  - "prod"
 
+# =========================
+# Audit and Compliance
+# =========================
+error_tracking_active: true
+
+# =========================
 # CI/CD
-#ci_config_path: ".gitlab-ci.yml"
-#job_token_scope_enabled: true
-#runners_token_expiration_interval: 86400  # 24 hours in seconds
-
-# Compliance & audit
-#compliance_framework: "Oklo Production"
-#audit_events_enabled: true
-
-# Push rules
-#push_rules:
-#  commit_message_regex: "^\\[JIRA-[0-9]+\\] .+$"  # Enforce Jira ID in commit messages
-#  author_email_regex: ".*@oklo.com"
-#  deny_delete_tag: true
-#  prevent_secrets: true
-
-# Optional: Security scans
-#security_scanning_enabled: true
-#dependency_scanning_enabled: true
+# =========================
+ci_config_path: ".gitlab-ci.yaml"
