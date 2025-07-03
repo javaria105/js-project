@@ -8,7 +8,6 @@ gitlab_project_auditor/
 ├── auditor.py          # Core logic
 ├── cli.py              # CLI entrypoint
 ├── config_template.yaml # Sample compliance template
-├── utils.py            # Helper functions
 ├── requirements.txt
 └── README.md
 ```
@@ -19,7 +18,7 @@ pip install -r requirements.txt
 ```
 2. Run audit:
 ```
-python cli.py audit --token YOUR_GITLAB_TOKEN --template-file config_template.yaml 12345678 another-id
+python cli.py --token YOUR_GITLAB_TOKEN --template-file config_template.yaml <project-id> <another-id>
 ```
 
 ## Maintains
@@ -29,5 +28,5 @@ python cli.py audit --token YOUR_GITLAB_TOKEN --template-file config_template.ya
 
 - Fully read-only GitLab access
 
-- Easily extensible for more checks (e.g., branch protections)
+- Easily extensible for more checks
 

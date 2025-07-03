@@ -15,8 +15,8 @@ def main():
 
 @app.command("")
 def audit(
-    token: str = typer.Option(..., prompt=True, help="GitLab Personal Access Token"),
-    project_ids: list[str] = typer.Argument(..., help="One or more GitLab project IDs or URLs"),
+    token: str = typer.Option(..., help="GitLab Personal Access Token"),
+    project_ids: list[str] = typer.Argument(..., help="One or more GitLab project IDs"),
     template_file: Path = typer.Option(..., help="Path to template YAML config file")
 ):
     with open(template_file, 'r') as f:

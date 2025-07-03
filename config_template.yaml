@@ -44,4 +44,4 @@ error_tracking_active: true
 # =========================
 # CI/CD
 # =========================
-ci_config_path: ".gitlab-ci.yaml"
+ci_config_path: ".gitlab-ci.yml"
