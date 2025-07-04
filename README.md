@@ -20,7 +20,9 @@ pip install -r requirements.txt
 ```
 python cli.py --token YOUR_GITLAB_TOKEN --template-file config_template.yaml <project-id> <another-id>
 ```
-
+## Sample Outputs
+![Differences Found Output](sample-outputs/differences-found.png)
+![All Settings Compliant Output](sample-outputs/all-settings-compliant.png)
 ## Maintains
 - Modern Python practices (typer, pydantic, structural matching if needed)
 
