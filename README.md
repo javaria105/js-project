@@ -22,7 +22,7 @@ javariasarwar-project/
 
 ## 🚀 How To Run
 
-⚠️ **Pre-requisites:** Make sure Python 3.12+ is installed, then:
+⚠️ **Prerequisites:** Make sure Python 3.12+ is installed, then:
 
 1. Install dependencies:  
 ```
