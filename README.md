@@ -11,13 +11,13 @@ gitlab_project_auditor/
 ├── auditor_project/
 │   ├── __init__.py
 │   ├── auditor.py                  # Core logic
-│   └── cli.py                      # CLI entrypoint       
-├── config_template.yaml            # Sample compliance template
-├── requirements.txt
+│   └── cli.py                      # CLI entrypoint
 ├── sample-outputs/
 │   ├── all-settings-compliant.png  # Screenshot of a compliant project audit
 │   └── differences-found.png       # Screenshot of a non-compliant project audit
-└── README.md
+├── README.md
+├── config_template.yaml            # Sample compliance template
+└── requirements.txt
 ```
 
 ## How to run
