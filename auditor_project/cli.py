@@ -1,26 +1,26 @@
 import typer
 import yaml
 from pathlib import Path
-from auditor import fetch_project_settings, compare_configs
+from auditor_project.auditor import fetch_project_settings, compare_configs
 from rich.console import Console
 from rich.table import Table
 
 # Initialize Typer app and Rich console for CLI and output formatting
-app = typer.Typer(invoke_without_command=True)
+app = typer.Typer()
 console = Console()
 
+# Dummy command to force Typer to treat it as a multi-command app.
+@app.command()
+def hello():
+    print("Hello from Typer!")
 
-def main():
-    # Entry point for the CLI application
-    app()
-
-
-@app.command("")
+# Register the audit command as a Typer subcommand
+@app.command()
 def audit(
     token: str = typer.Option(..., help="GitLab Personal Access Token"),
     project_ids: list[str] = typer.Argument(..., help="One or more GitLab project IDs"),
     template_file: Path = typer.Option(..., help="Path to template YAML config file")
-):
+  ):
     # Load YAML template file containing sample project settings
     with open(template_file, 'r') as f:
         template = yaml.safe_load(f)
@@ -69,9 +69,8 @@ def audit(
 
         except Exception as e:
             # Print any errors encountered during the audit
+            print(f"[DEBUG] Exception: {e}")
             console.print(f"[bold red]Error: {e}[/bold red]")
 
-
 if __name__ == "__main__":
-    # Run the CLI application
-    main()
+    app()

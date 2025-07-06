@@ -8,13 +8,15 @@ a detailed compliance report in a table.
 ## Project Structure
 ```
 gitlab_project_auditor/
-├── auditor.py          # Core logic
-├── cli.py              # CLI entrypoint
-├── config_template.yaml # Sample compliance template
+├── auditor_project/
+│   ├── __init__.py
+│   ├── auditor.py                  # Core logic
+│   └── cli.py                      # CLI entrypoint       
+├── config_template.yaml            # Sample compliance template
 ├── requirements.txt
 ├── sample-outputs/
-│   ├── all-settings-compliant.png    # Screenshot of a compliant project audit
-│   └── differences-found.png    # Screenshot of a non-compliant project audit
+│   ├── all-settings-compliant.png  # Screenshot of a compliant project audit
+│   └── differences-found.png       # Screenshot of a non-compliant project audit
 └── README.md
 ```
 
@@ -26,7 +28,11 @@ pip install -r requirements.txt
 ```
 2. Run audit:
 ```
-python cli.py --token <YOUR_GITLAB_TOKEN> --template-file config_template.yaml <PROJECT-ID> <ANOTHER-ID>
+python3 -m auditor_project.cli audit <PROJECT-ID> <ANOTHER-ID> --token <YOUR_GITLAB_TOKEN> --template-file config_template.yaml  
+```
+3. (Optional) To see all available commands:
+```
+python3 -m auditor_project.cli --help
 ```
 
 ## Sample Outputs
@@ -43,44 +49,24 @@ requests
 ```
 
 ## ✅ Settings Audited
-```
-default_branch
-
-visibility
-
-request_access_enabled
-
-merge_method
-
-only_allow_merge_if_pipeline_succeeds
-
-only_allow_merge_if_all_discussions_are_resolved
-
-allow_merge_on_skipped_pipeline
-
-remove_source_branch_after_merge
-
-squash_option
-
-autoclose_referenced_issues
-
-issues_enabled
-
-jobs_enabled
-
-reject_unsigned_commits
-
-commit_committer_check
-
-prevent_secrets
-
-protected_branches (names only)
-
-error_tracking_active
-
-ci_config_path
-```
+`default_branch`
+`visibility`
+`request_access_enabled`
+`merge_method`
+`only_allow_merge_if_pipeline_succeeds`
+`only_allow_merge_if_all_discussions_are_resolved`
+`allow_merge_on_skipped_pipeline`
+`remove_source_branch_after_merge`
+`squash_option`
+`autoclose_referenced_issues`
+`issues_enabled`
+`jobs_enabled`
+`reject_unsigned_commits`
+`commit_committer_check`
+`prevent_secrets`
+`protected_branches` (names only)
+`error_tracking_active`
+`ci_config_path`
 
 ## Author
 Built by Javaria Sarwar for Oklo DevOps tooling.
-
