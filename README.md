@@ -21,14 +21,19 @@ gitlab_project_auditor/
 ```
 
 ## How to run
+
+**Pre-requisites:**
+⚠️ Make sure Python 3.12+ is installed, then run:
+
 1. Install dependencies  
-   **Make sure Python 3.8+ is installed, then run:**
 ```
 pip install -r requirements.txt
 ```
 2. Run audit:
 ```
-python3 -m auditor_project.cli audit <PROJECT-ID> <ANOTHER-ID> --token <YOUR_GITLAB_TOKEN> --template-file config_template.yaml  
+python3 -m auditor_project.cli audit <PROJECT-ID> <ANOTHER-ID> \
+  --token <YOUR_GITLAB_TOKEN> \
+  --template-file config_template.yaml  
 ```
 3. (Optional) To see all available commands:
 ```
