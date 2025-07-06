@@ -39,11 +39,17 @@ def fetch_project_settings(project_id: str, token: str) -> Dict[str, Any]:
 
     data = response.json()
 
-    # Fetch protected branches (names only)
+    # Fetch protected branches (names and code owner approval requirement)
     pb_url = f"{url}/protected_branches"
     pb_response = requests.get(pb_url, headers=headers)
     protected_branches_json = pb_response.json() if pb_response.status_code == 200 else []
+
+    # Build a dict: branch name -> code_owner_approval_required
     protected_branches = [branch.get("name") for branch in protected_branches_json]
+    code_owner_approval_required = {
+        branch.get("name"): branch.get("code_owner_approval_required")
+        for branch in protected_branches_json
+    }
 
     # Fetch error tracking settings
     et_url = f"{url}/error_tracking/settings"
@@ -80,6 +86,7 @@ def fetch_project_settings(project_id: str, token: str) -> Dict[str, Any]:
         "commit_committer_check": commit_committer_check,
         "prevent_secrets": prevent_secrets,
         "protected_branches": protected_branches,
+        "code_owner_approval_required": code_owner_approval_required,
         "error_tracking_active": error_tracking_active,
         "ci_config_path": ci_config_path,
     }

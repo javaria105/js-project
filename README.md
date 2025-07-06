@@ -24,7 +24,7 @@ javariasarwar-project/
 
 ⚠️ **Pre-requisites:** Make sure Python 3.12+ is installed, then:
 
-1. Install dependencies  
+1. Install dependencies:  
 ```
 pip install -r requirements.txt
 ```
@@ -40,9 +40,10 @@ python3 -m auditor_project.cli --help
 ```
 
 ## 📊 Sample Outputs
-❌ Differences Found Output:
+🟡 Differences Found Output:
 ![Differences Found Output](sample-outputs/differences-found.png)
-🎉 All Settings Compliant Output:
+
+🟢 All Settings Compliant Output:
 ![All Settings Compliant Output](sample-outputs/all-settings-compliant.png)
 
 ## 📦 Dependencies
@@ -71,7 +72,8 @@ jobs_enabled
 reject_unsigned_commits
 commit_committer_check
 prevent_secrets
-protected_branches (names only)
+protected_branches
+code_owner_approval_required
 error_tracking_active
 ci_config_path
 ```

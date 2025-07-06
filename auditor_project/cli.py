@@ -69,7 +69,6 @@ def audit(
 
         except Exception as e:
             # Print any errors encountered during the audit
-            print(f"[DEBUG] Exception: {e}")
             console.print(f"[bold red]Error: {e}[/bold red]")
 
 if __name__ == "__main__":

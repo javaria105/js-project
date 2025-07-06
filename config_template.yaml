@@ -35,6 +35,9 @@ prevent_secrets: true
 protected_branches:
   - "main"
   - "prod"
+code_owner_approval_required:
+  main: true
+  prod: true
 
 # =========================
 # Audit and Compliance
