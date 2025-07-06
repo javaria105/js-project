@@ -1,13 +1,13 @@
 # javariasarwar-project
 
-## Description
+## ✨ Description
 This CLI tool audits one or more GitLab projects against a predefined YAML settings template.
 It fetches project settings via the GitLab API, compares them to expected values, and outputs 
 a detailed compliance report in a table.
 
-## Project Structure
+## 🗂️ Project Structure
 ```
-gitlab_project_auditor/
+javariasarwar-project/
 ├── auditor_project/
 │   ├── __init__.py
 │   ├── auditor.py                  # Core logic
@@ -20,10 +20,9 @@ gitlab_project_auditor/
 └── requirements.txt
 ```
 
-## How to run
+## 🚀 How To Run
 
-**Pre-requisites:**
-⚠️ Make sure Python 3.12+ is installed, then run:
+⚠️ **Pre-requisites:** Make sure Python 3.12+ is installed, then:
 
 1. Install dependencies  
 ```
@@ -40,8 +39,10 @@ python3 -m auditor_project.cli audit <PROJECT-ID> <ANOTHER-ID> \
 python3 -m auditor_project.cli --help
 ```
 
-## Sample Outputs
+## 📊 Sample Outputs
+❌ Differences Found Output:
 ![Differences Found Output](sample-outputs/differences-found.png)
+🎉 All Settings Compliant Output:
 ![All Settings Compliant Output](sample-outputs/all-settings-compliant.png)
 
 ## 📦 Dependencies
@@ -54,24 +55,26 @@ requests
 ```
 
 ## ✅ Settings Audited
-`default_branch`
-`visibility`
-`request_access_enabled`
-`merge_method`
-`only_allow_merge_if_pipeline_succeeds`
-`only_allow_merge_if_all_discussions_are_resolved`
-`allow_merge_on_skipped_pipeline`
-`remove_source_branch_after_merge`
-`squash_option`
-`autoclose_referenced_issues`
-`issues_enabled`
-`jobs_enabled`
-`reject_unsigned_commits`
-`commit_committer_check`
-`prevent_secrets`
-`protected_branches` (names only)
-`error_tracking_active`
-`ci_config_path`
+```
+default_branch
+visibility
+request_access_enabled
+merge_method
+only_allow_merge_if_pipeline_succeeds
+only_allow_merge_if_all_discussions_are_resolved
+allow_merge_on_skipped_pipeline
+remove_source_branch_after_merge
+squash_option
+autoclose_referenced_issues
+issues_enabled
+jobs_enabled
+reject_unsigned_commits
+commit_committer_check
+prevent_secrets
+protected_branches (names only)
+error_tracking_active
+ci_config_path
+```
 
-## Author
+## 👩‍💻 Author
 Built by Javaria Sarwar for Oklo DevOps tooling.
