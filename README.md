@@ -13,12 +13,14 @@ gitlab_project_auditor/
 ├── config_template.yaml # Sample compliance template
 ├── requirements.txt
 ├── sample-outputs/
+│   ├── all-settings-compliant.png    # Screenshot of a compliant project audit
+│   └── differences-found.png    # Screenshot of a non-compliant project audit
 └── README.md
 ```
 
 ## How to run
 1. Install dependencies  
-   Make sure Python 3.8+ is installed, then run:
+   **Make sure Python 3.8+ is installed, then run:**
 ```
 pip install -r requirements.txt
 ```
